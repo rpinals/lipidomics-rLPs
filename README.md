@@ -5,12 +5,14 @@ Figures Human 1-3 and Mouse.
 
 ## Setup
 
-Python 3.12 and a LaTeX installation (some text is rendered with `usetex`).
+Python 3.12 and a LaTeX installation (some text is rendered with `usetex`). Python package dependencies are listed in `requirements.txt`. No specialized hardware is required. Tested operating system: Windows 11.
 
 ```
 python -m venv .venv
 .venv/Scripts/pip install -r requirements.txt      # .venv/bin/pip on macOS/Linux
 ```
+
+Typical installation time on a standard desktop: 5 min, assuming Python and LaTeX are already installed.
 
 ## Data
 
@@ -41,6 +43,8 @@ python assemble_extdatafig_mouse.py
 ```
 
 Pre-processing writes `data/processed/`; figures are written to `figures/`.
+
+Demo using the included mouse data: run `python analysis/mouse/preprocess.py` followed by `python assemble_extdatafig_mouse.py`. Expected outputs are processed mouse data in `data/processed/` and the mouse Extended Data figure in `figures/`. Typical demo runtime on a standard desktop: 5 min.
 
 Each human donor is assigned a `donor_id` (`hs_1` ... `hs_68`) in place of the ROSMAP `projid`, which is
 used only inside pre-processing and is not written to `data/processed/`.
